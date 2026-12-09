@@ -1,0 +1,937 @@
+/* ==========================================================================
+   立方造梦 · 全站样式
+   说明：全站共用样式，按“变量 → 基础 → 布局 → 组件 → 响应式”组织。
+   ========================================================================== */
+
+/* ==========================================================================
+   01. 设计变量
+   ========================================================================== */
+:root {
+    --color-accent: #0a6cff;                    /* 主题蓝：链接、标题、按钮 */
+    --color-text: #1a1a1a;                      /* 正文主色 */
+    --color-text-soft: #444;                    /* 卡片正文 */
+    --color-surface: rgba(255, 255, 255, 0.85); /* 导航栏与悬浮按钮的底色 */
+    --color-content: rgba(255, 255, 255, 0.75); /* 子页内容卡片的底色 */
+    --radius-panel: 16px;                       /* 内容区圆角 */
+    --copy-width: 820px;                        /* 介绍与公告的居中阅读宽度 */
+    --footer-gap: 56px;                         /* 内容区与页脚之间的留白 */
+    --footer-bg: #242424;                       /* 页脚底色（浅黑色） */
+    --footer-line: rgba(255, 255, 255, 0.22);   /* 页脚顶部分割线颜色 */
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   02. 基础重置
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* 锚点跳转时平滑滚动 */
+}
+
+body {
+    min-height: 100vh;
+    color: var(--color-text);
+}
+
+a {
+    color: inherit;          /* 链接默认跟随父元素颜色 */
+    text-decoration: none;   /* 下划线由 .underline 单独控制 */
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+   03. 页面背景
+   ========================================================================== */
+/* 首页背景：cover 铺满视口，fixed 让页面滚动时背景保持不动 */
+.page-home {
+    background-image: url("image/backgrounds/home-wheat.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+/* 成员页背景 */
+.page-asahina {
+    background-image: url("image/backgrounds/asahina.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+/* ==========================================================================
+   04. 内容容器
+   ========================================================================== */
+.content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 96%;
+    min-height: 500px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+    color: var(--color-text);
+    background: var(--color-content);
+    border-radius: var(--radius-panel);
+    backdrop-filter: blur(4px);
+}
+
+/* 首页内容区：保持原版的全宽与长滚动留白 */
+.content--home {
+    max-width: 100%;
+    min-height: auto;
+    padding-bottom: var(--footer-gap); /* 首页末尾与页脚之间留出空白 */
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0;
+}
+
+.content h1,
+.content h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+/* 内容分区之间留出呼吸空间 */
+.section + .section {
+    margin-top: 48px;
+}
+
+/* ==========================================================================
+   05. 顶部导航栏
+   ========================================================================== */
+.navbar {
+    position: fixed;          /* 固定在视口顶部，不随页面滚动 */
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;             /* 保证导航栏盖在内容之上 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 24px;
+    background: var(--color-surface);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(8px); /* 毛玻璃效果 */
+}
+
+.navbar .logo {
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap; /* 站点名不换行 */
+}
+
+.navbar nav {
+    display: flex;
+    gap: 24px;
+}
+
+.navbar nav a {
+    padding: 6px 2px;
+    color: #333;
+    font-size: 0.95rem;
+    white-space: nowrap; /* 导航项不换行 */
+    transition: color 0.2s;
+}
+
+/* 导航链接的悬停色需要单独声明，避免被上面的 color 覆盖 */
+.navbar nav a:hover {
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+   06. 首页首屏
+   ========================================================================== */
+.hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.hero h1 {
+    padding: 0 24px;
+    color: #fff;
+    font-size: clamp(2.5rem, 6vw, 6rem); /* 随屏幕缩放，手机上也不溢出 */
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45); /* 让白字在背景上看得清 */
+}
+
+.subtitle {
+    padding: 0 24px;
+    color: #fff;
+    font-size: clamp(1rem, 1.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   07. 行内文本
+   ========================================================================== */
+/* 作者名下的下划线；颜色由 .name-* 控制 */
+.underline {
+    text-decoration: underline;
+}
+
+.name-yellow {
+    color: #b8860b;
+}
+
+.name-blue {
+    color: #0000ff;
+}
+
+/* ==========================================================================
+   08. 项目公告
+   说明：参考文章列表的“配图 + 标题 + 摘要”卡片；图片位默认留空。
+   ========================================================================== */
+/* 介绍与公告使用同一条居中阅读列，作品墙仍保持全宽 */
+.section--copy {
+    width: 100%;
+    max-width: var(--copy-width);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* 为将来的页内跳转预留固定导航的高度 */
+.progress-section {
+    scroll-margin-top: 84px;
+}
+
+.section-head {
+    margin-bottom: 24px;
+}
+
+/* 与 ARTWORKS 一致的蓝色英文小标题 */
+.section-kicker {
+    margin: 0 0 4px;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.section-head h2 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+}
+
+.notice-list {
+    display: grid;
+    gap: 24px;
+}
+
+/* 公告卡片：整张可点击，内部链接单独阻止冒泡 */
+.notice-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(10, 108, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(23, 43, 77, 0.08);
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.notice-card:hover {
+    box-shadow: 0 16px 36px rgba(23, 43, 77, 0.14);
+    transform: translateY(-4px);
+}
+
+/* 配图位：当前留空，放入 img 后自动铺满并轻微缩放 */
+.notice-card__media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 5;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f4f8ff, #e7eef9);
+}
+
+.notice-card__media::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-shadow: inset 0 0 0 1px rgba(10, 108, 255, 0.08);
+    content: "";
+    pointer-events: none;
+}
+
+.notice-card__media img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.notice-card:hover .notice-card__media img {
+    transform: scale(1.03);
+}
+
+.notice-card__placeholder {
+    color: #8a9bb5;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+}
+
+.notice-card__body {
+    padding: 24px 26px 26px;
+}
+
+.notice-card__tag {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(10, 108, 255, 0.1);
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.notice-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.notice-card h3 a:hover {
+    color: var(--color-accent);
+}
+
+.notice-card p {
+    margin: 0 0 16px;
+    color: var(--color-text-soft);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.notice-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.notice-card__more span {
+    transition: transform 0.2s ease;
+}
+
+.notice-card__more:hover span {
+    transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+    .notice-list {
+        gap: 18px;
+    }
+
+    .notice-card__media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .notice-card__body {
+        padding: 20px;
+    }
+
+    .notice-card h3 {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .notice-card__body {
+        padding: 18px;
+    }
+
+    .notice-card__meta {
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   09. 简单内容页
+   ========================================================================== */
+/* 没有内容卡片的子页，用内边距让标题不贴边 */
+.page-simple {
+    padding: 56px 24px;
+}
+
+.page-simple h1 {
+    font-size: 2rem;
+}
+
+/* ==========================================================================
+   10. 悬浮按钮
+   ========================================================================== */
+/* 返回顶部与返回首页共用的圆形按钮 */
+.back-top,
+.back-home {
+    position: fixed;
+    z-index: 200; /* 高于导航栏，保证不被遮挡 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    border-radius: 50%;
+    color: var(--color-accent);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+/* 返回顶部：右下角，稍小 */
+.back-top {
+    right: 24px;
+    bottom: 24px;
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 返回首页：右下角，稍大，带毛玻璃 */
+.back-home {
+    right: 32px;
+    bottom: 32px;
+    width: 56px;
+    height: 56px;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(8px);
+}
+
+.back-top:hover,
+.back-home:hover {
+    background: #fff;
+    box-shadow: var(--shadow-hover);
+    transform: scale(1.1);
+}
+
+.back-top:active {
+    transform: scale(0.95);
+}
+
+.back-home:active {
+    transform: translateY(-1px); /* 按下时轻微回落，给出反馈 */
+}
+
+/* ==========================================================================
+   11. 移动端适配
+   ========================================================================== */
+@media (max-width: 640px) {
+    .navbar {
+        height: 56px;
+        padding: 0 16px;
+    }
+
+    .navbar nav {
+        gap: 14px;
+    }
+
+    .navbar nav a {
+        font-size: 0.85rem;
+    }
+
+    .content {
+        padding-top: 80px; /* 导航栏变矮，顶部间距同步调整 */
+    }
+
+    .page-simple {
+        padding: 40px 20px;
+    }
+
+    .back-top,
+    .back-home {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+/* 超窄屏：进一步收紧导航，避免文字折行 */
+@media (max-width: 380px) {
+    .navbar {
+        padding: 0 12px;
+    }
+
+    .navbar .logo {
+        font-size: 1.05rem;
+    }
+
+    .navbar nav {
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 0.8rem;
+    }
+}
+
+/* ==========================================================================
+   12. 作品墙
+   说明：flex 按原图比例分配宽度并填满每一行，图片间隔 5px、直角；
+         标题保持 820px 阅读列，照片墙向两侧延伸到距视口 10px。
+   ========================================================================== */
+/* 照片墙向两侧各借 14px，最终距视口边缘 10px，接近参考站的外边距 */
+.gallery-section {
+    width: calc(100% + 28px);
+    margin-right: -14px;
+    margin-left: -14px;
+    scroll-margin-top: 84px; /* 锚点跳转时给固定导航栏留位置 */
+}
+
+/* 标题仍与介绍、公告对齐在 820px 阅读列内；照片墙本身全宽 */
+.gallery-section .section-head {
+    width: calc(100% - 28px);
+    max-width: var(--copy-width);
+    margin-right: auto;
+    margin-bottom: 24px;
+    margin-left: auto;
+}
+
+.photo-wall {
+    --row-height: 210px;
+    --gap: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.photo {
+    --ratio: 1.6;
+    position: relative;
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height) - var(--gap));
+    aspect-ratio: var(--ratio);
+    min-width: 0;
+    overflow: hidden;
+    background: #ddd;
+}
+
+.photo--16-10 {
+    --ratio: 1.6;
+}
+
+.photo--16-9 {
+    --ratio: 1.7778;
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.photo__caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 40px 14px 12px;
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+}
+
+.photo:hover img,
+.photo:focus-visible img {
+    transform: scale(1.2);
+}
+
+.photo:hover .photo__caption,
+.photo:focus-visible .photo__caption {
+    transform: translateY(0);
+}
+
+.photo:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* 触屏没有 hover，标题直接显示 */
+@media (hover: none) {
+    .photo__caption {
+        transform: translateY(0);
+    }
+}
+
+/* 平板：降低行高，让三张 16:10 能并排 */
+@media (max-width: 900px) {
+    .photo-wall {
+        --row-height: 175px;
+    }
+}
+
+/* 小桌面：保持三列，避免 1000px 左右突然掉成两列 */
+@media (min-width: 901px) and (max-width: 1199px) {
+    .photo-wall {
+        --row-height: 190px;
+    }
+}
+
+/* 手机：单列大图，按原比例显示，避免横图被裁得过扁 */
+@media (max-width: 560px) {
+    .photo {
+        flex: 1 1 100%;
+        height: auto;
+        aspect-ratio: var(--ratio);
+    }
+
+    .photo__caption {
+        padding: 30px 10px 8px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ==========================================================================
+   13. 作品灯箱
+   ========================================================================== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 10, 10, 0.96);
+    color: #fff;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 94vw;
+    max-height: 92vh;
+    margin: 0;
+}
+
+.lightbox__image {
+    max-width: 94vw;
+    max-height: 80vh;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.lightbox__caption {
+    color: #eee;
+    font-size: 0.95rem;
+}
+
+.lightbox__counter {
+    position: absolute;
+    top: 22px;
+    left: 26px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.lightbox__close,
+.lightbox__nav {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox__close {
+    top: 20px;
+    right: 20px;
+}
+
+.lightbox__nav {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox__nav--prev {
+    left: 18px;
+}
+
+.lightbox__nav--next {
+    right: 18px;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.lightbox__close:focus-visible,
+.lightbox__nav:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+body.is-locked {
+    overflow: hidden;
+}
+
+@media (max-width: 640px) {
+    .lightbox__close {
+        top: 14px;
+        right: 14px;
+    }
+
+    .lightbox__counter {
+        top: 18px;
+        left: 16px;
+    }
+
+    .lightbox__nav--prev {
+        left: 10px;
+    }
+
+    .lightbox__nav--next {
+        right: 10px;
+    }
+
+    .lightbox__close,
+    .lightbox__nav {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo img,
+    .photo__caption {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   14. 页脚 / 底边栏
+   说明：左侧创作者头像与名称，右侧感谢名单；深色底栏，与上方内容区分离。
+   ========================================================================== */
+.underbox {
+    width: 100%;
+    padding: 52px 24px;
+    border-top: 1px solid var(--footer-line);
+    background: var(--footer-bg);
+    color: #f4f4f4;
+}
+
+.underbox__inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* 左半区：头像、竖分隔线、名称 */
+.underbox__brand {
+    display: flex;
+    flex: 1 1 50%;
+    align-items: center;
+    min-width: 0;
+}
+
+.head_photo {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    background: #333;
+}
+
+.head_photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.underbox__divider {
+    flex: 0 0 auto;
+    width: 1px;
+    height: 76px;
+    margin: 0 28px;
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.underbox__identity {
+    min-width: 0;
+}
+
+.underbox__name {
+    margin: 0;
+    font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
+    font-size: clamp(2.6rem, 4.4vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.underbox__role {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+}
+
+/* 右半区：感谢名单 */
+.underbox__thanks {
+    flex: 1 1 50%;
+    min-width: 0;
+    padding-left: 56px;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.underbox__title {
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.underbox__title span {
+    margin-left: 8px;
+    color: var(--color-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.thanks-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.thanks-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.thanks-list li::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    vertical-align: middle;
+}
+
+@media (max-width: 760px) {
+    .underbox {
+        padding: 36px 20px;
+    }
+
+    .underbox__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+    }
+
+    .underbox__brand {
+        flex: none;
+    }
+
+    .head_photo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .underbox__divider {
+        height: 56px;
+        margin: 0 20px;
+    }
+
+    .underbox__name {
+        font-size: clamp(2.4rem, 12vw, 3.6rem);
+    }
+
+    .underbox__thanks {
+        padding-top: 28px;
+        padding-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-left: 0;
+    }
+
+    .thanks-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .head_photo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .underbox__divider {
+        height: 48px;
+        margin: 0 14px;
+    }
+
+    .underbox__name {
+        font-size: 2.25rem;
+    }
+}

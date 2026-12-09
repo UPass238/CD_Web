@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!--
+  立方造梦 · 首页
+  内容：顶部导航、首屏标语、项目介绍、项目进展公告、作品展示与灯箱。
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>立方造梦 · CUBE DREAMING</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <a href="index.html" class="logo">立方造梦</a>
+        <!-- 社区、团队、关于暂无独立页面，保留占位链接 -->
+        <nav aria-label="主导航">
+            <a href="index.html">首页</a>
+            <a href="#">建筑师们</a>
+            <a href="#">创作团队</a>
+            <a href="#">关于</a>
+        </nav>
+    </header>
+
+    <!-- 首屏：占满整个视口 -->
+    <section class="hero">
+        <h1>CUBE DREAMING</h1>
+        <p class="subtitle">GSF团旗下重点项目</p>
+    </section>
+
+    <!-- 可滚动的内容区 -->
+    <main class="content content--home">
+
+        <!-- 项目介绍 -->
+        <section class="section section--copy" aria-labelledby="intro-title">
+            <header class="section-head">
+                <p class="section-kicker">PROJECT INTRO</p>
+                <h2 id="intro-title">项目介绍</h2>
+                <p>
+                    「立方造梦」是一个集合创作者奇幻构想与建筑作品的创作交流分享平台。Minecraft为载体，面向建筑创作团队与建筑爱好者，提供建筑作品数字化展示、团队协作与创作交流等功能。项目致力于降低建筑创作的展示与协作门槛，促进创作者之间的构想分享与经验交流。
+                </p>
+            </header>
+        </section>
+
+        <!--
+            项目进展：公告式卡片，图片位留空，填入 <img> 即可；
+            整张卡片可点击，作者链接与“查看详情”阻止冒泡。
+        -->
+        <section class="section section--copy progress-section" id="progress" aria-labelledby="progress-title">
+            <header class="section-head">
+                <p class="section-kicker">PROJECT UPDATES</p>
+                <h2 id="progress-title">项目进展</h2>
+                <p class="section-lead">项目的最新动态与阶段节点。</p>
+            </header>
+
+            <div class="notice-list">
+                <article class="notice-card">
+                    <div class="notice-card__media">
+                        <img src="image/notices/01-niuwazhen.jpg" alt="牛马镇建设截图" width="1600" height="500" loading="lazy" decoding="async">
+                        <span class="notice-card__placeholder" aria-hidden="true">配图待补充</span>
+                    </div>
+                    <div class="notice-card__body">
+                        <h3><a href="#" onclick="event.stopPropagation()">牛马镇项目启动</a></h3>
+                        <p>由<span class="underline"><a href="Creative_Team.html" class="name-blue" onclick="event.stopPropagation()">LLlin666</a></span>带领的实施的圣诞方块小镇“牛马镇”建设火热进行中！</p>
+                        <a class="notice-card__more" href="#" onclick="event.stopPropagation()">查看详情 <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="notice-card">
+                    <div class="notice-card__media">
+                        <img src="image/notices/02-huanxiongzhen.jpg" alt="浣熊镇街景" width="1600" height="500" loading="lazy" decoding="async">
+                        <span class="notice-card__placeholder" aria-hidden="true">配图待补充</span>
+                    </div>
+                    <div class="notice-card__body">
+                        <h3><a href="#" onclick="event.stopPropagation()">浣熊镇项目搁置</a></h3>
+                        <p>由于<span class="underline"><a href="Creative_Team.html" class="name-yellow" onclick="event.stopPropagation()">Asahina_EriI</a></span>高估自己的能力，导致达尔豪斯二代面临烂尾！</p>
+                        <a class="notice-card__more" href="#" onclick="event.stopPropagation()">查看详情 <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="notice-card">
+                    <div class="notice-card__media">
+                        <img src="image/notices/03-bbs-photo.jpg" alt="BBS 相片作品" width="1600" height="500" loading="lazy" decoding="async">
+                        <span class="notice-card__placeholder" aria-hidden="true">配图待补充</span>
+                    </div>
+                    <div class="notice-card__body">
+                        <h3><a href="#" onclick="event.stopPropagation()">很酋告火玄的照片</a></h3>
+                        <p><span class="underline"><a href="Creative_Team.html" class="name-yellow" onclick="event.stopPropagation()">Asahina_EriI</a></span>的新BBS相片作品新鲜出炉！本人尾巴都翘上天了。</p>
+                        <a class="notice-card__more" href="#" onclick="event.stopPropagation()">查看详情 <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!--
+            作品展示：全宽平铺、图片间留 5px 空白；缩略图最长边 720px，灯箱加载 1600px。
+            图片位于 image/artworks/thumb 与 image/artworks/full，替换时保持文件名不变。
+        -->
+        <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+            <header class="section-head">
+                <p class="section-kicker">ARTWORKS</p>
+                <h2 id="gallery-title">作品展示</h2>
+                <p class="section-lead">记录立方造梦的每一个角落。</p>
+            </header>
+
+            <div class="photo-wall">
+                <a class="photo photo--16-10" href="image/artworks/full/niuwazhen-01.jpg" data-caption="牛马镇 · 夜色街景">
+                    <img src="image/artworks/thumb/niuwazhen-01.jpg"
+                         alt="牛马镇夜晚的街道与暖色灯光"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">牛马镇 · 夜色街景</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/niuwazhen-02.jpg" data-caption="牛马镇 · 圣诞树">
+                    <img src="image/artworks/thumb/niuwazhen-02.jpg"
+                         alt="月亮下的圣诞树与姜饼人"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">牛马镇 · 圣诞树</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/niuwazhen-03.jpg" data-caption="牛马镇 · 玻璃穹顶">
+                    <img src="image/artworks/thumb/niuwazhen-03.jpg"
+                         alt="夜色中的玻璃穹顶建筑与街道"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">牛马镇 · 水晶球</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/huanxiongzhen-01.jpg" data-caption="浣熊镇 · 全景">
+                    <img src="image/artworks/thumb/huanxiongzhen-01.jpg"
+                         alt="草地、粉色花树与远处的浣熊镇建筑"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 全景</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/daerhaosi-01.jpg" data-caption="达尔豪斯 · 钟楼">
+                    <img src="image/artworks/thumb/daerhaosi-01.jpg"
+                         alt="达尔豪斯的钟楼与庭院外观"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 达尔豪斯</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/daerhaosi-02.jpg" data-caption="达尔豪斯 · 公告栏">
+                    <img src="image/artworks/thumb/daerhaosi-02.jpg"
+                         alt="达尔豪斯室内写满文字的公告栏"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 达尔豪斯</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/daerhaosi-03.jpg" data-caption="达尔豪斯 · 木构中庭">
+                    <img src="image/artworks/thumb/daerhaosi-03.jpg"
+                         alt="达尔豪斯木梁交错的室内中庭"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 达尔豪斯</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/daerhaosi-04.jpg" data-caption="达尔豪斯 · 教室">
+                    <img src="image/artworks/thumb/daerhaosi-04.jpg"
+                         alt="达尔豪斯内摆放课桌的教室"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 达尔豪斯</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yidianyuan-01.jpg" data-caption="伊甸园 · 樱花宅邸">
+                    <img src="image/artworks/thumb/yidianyuan-01.jpg"
+                         alt="樱花环绕的伊甸园粉色宅邸"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 伊甸园</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yidianyuan-02.jpg" data-caption="伊甸园 · 窗边白猫">
+                    <img src="image/artworks/thumb/yidianyuan-02.jpg"
+                         alt="伊甸园窗边木柜与白猫"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 伊甸园</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yidianyuan-03.jpg" data-caption="伊甸园 · 花厅">
+                    <img src="image/artworks/thumb/yidianyuan-03.jpg"
+                         alt="伊甸园室内花树与木栏"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 伊甸园</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yidianyuan-04.jpg" data-caption="伊甸园 · 卧室">
+                    <img src="image/artworks/thumb/yidianyuan-04.jpg"
+                         alt="伊甸园粉色卧室与灯笼"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">浣熊镇 · 伊甸园</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/heiqishengshe-01.jpg" data-caption="黑崎神社 · 黄昏">
+                    <img src="image/artworks/thumb/heiqishengshe-01.jpg"
+                         alt="黄昏时分的黑崎神社鸟居与远山"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">黑崎神社 · 黄昏</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/heiqishengshe-02.jpg" data-caption="黑崎神社 · 樱花">
+                    <img src="image/artworks/thumb/heiqishengshe-02.jpg"
+                         alt="樱花树下的黑崎神社鸟居"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">黑崎神社 · 外景</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/heiqishengshe-03.jpg" data-caption="黑崎神社 · 大鸟居">
+                    <img src="image/artworks/thumb/heiqishengshe-03.jpg"
+                         alt="黑崎神社的大鸟居与石阶"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">黑崎神社 · 大鸟居</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/heiqishengshe-04.jpg" data-caption="黑崎神社 · 拜殿">
+                    <img src="image/artworks/thumb/heiqishengshe-04.jpg"
+                         alt="黑崎神社拜殿前的参道与灯笼"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">黑崎神社 · 拜殿</span>
+                </a>
+
+                <a class="photo photo--16-9" href="image/artworks/full/qiancheng-01.jpg" data-caption="栖岸城 · 全景">
+                    <img src="image/artworks/thumb/qiancheng-01.jpg"
+                         alt="栖岸城的广场、旗帜与建筑群"
+                         width="720" height="405"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">栖岸城 · 全景</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/qiancheng-02.jpg" data-caption="栖岸城 · 樱花小径">
+                    <img src="image/artworks/thumb/qiancheng-02.jpg"
+                         alt="栖岸城樱花盛开的小径"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">栖岸城 · 樱花小径</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yichulvmeng-01.jpg" data-caption="忆初缕梦 · 教学楼">
+                    <img src="image/artworks/thumb/yichulvmeng-01.jpg"
+                         alt="忆初缕梦的教学楼与国旗"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">忆初缕梦 · 教学楼</span>
+                </a>
+
+                <a class="photo photo--16-9" href="image/artworks/full/yichulvmeng-02.jpg" data-caption="忆初缕梦 · 黄昏教室">
+                    <img src="image/artworks/thumb/yichulvmeng-02.jpg"
+                         alt="夕阳照进忆初缕梦的教室"
+                         width="720" height="405"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">忆初缕梦 · 教室</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yichulvmeng-03.jpg" data-caption="忆初缕梦 · 走廊">
+                    <img src="image/artworks/thumb/yichulvmeng-03.jpg"
+                         alt="忆初缕梦的走廊与储物柜"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">忆初缕梦 · 走廊</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yichulvmeng-04.jpg" data-caption="忆初缕梦 · 晚自习">
+                    <img src="image/artworks/thumb/yichulvmeng-04.jpg"
+                         alt="忆初缕梦晚自习的课桌与台灯"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">忆初缕梦 · 教室</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yichulvmeng-05.jpg" data-caption="忆初缕梦 · 宿舍">
+                    <img src="image/artworks/thumb/yichulvmeng-05.jpg"
+                         alt="忆初缕梦的宿舍、书桌与床"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">忆初缕梦 · 卧室</span>
+                </a>
+
+                <a class="photo photo--16-10" href="image/artworks/full/yichulvmeng-06.jpg" data-caption="忆初缕梦 · 麦田">
+                    <img src="image/artworks/thumb/yichulvmeng-06.jpg"
+                         alt="忆初缕梦麦田中的角色与风车"
+                         width="720" height="450"
+                         loading="lazy" decoding="async">
+                    <span class="photo__caption">忆初缕梦 · 顶楼</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 作品灯箱：原生 dialog，支持键盘与点击背景关闭 -->
+    <dialog class="lightbox" id="lightbox" aria-label="作品大图">
+        <button class="lightbox__close" type="button" aria-label="关闭">×</button>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="上一张">‹</button>
+
+        <figure class="lightbox__figure">
+            <img class="lightbox__image" alt="">
+            <figcaption class="lightbox__caption" aria-live="polite"></figcaption>
+        </figure>
+
+        <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="下一张">›</button>
+        <p class="lightbox__counter" aria-live="polite"></p>
+    </dialog>
+
+    <!-- 页脚：左侧创作者信息，右侧感谢名单（名称待填写） -->
+    <footer class="underbox" aria-labelledby="underbox-title">
+        <div class="underbox__inner">
+            <div class="underbox__brand">
+                <div class="head_photo">
+                    <img src="image/avatar/sorbitoL.jpg" alt="SorbitoL 的头像" width="96" height="96" loading="lazy" decoding="async">
+                </div>
+                <span class="underbox__divider" aria-hidden="true"></span>
+                <div class="underbox__identity">
+                    <p class="underbox__name">SorbitoL</p>
+                    <p class="underbox__role">立方造梦 · 项目负责人</p>
+                </div>
+            </div>
+
+            <div class="underbox__thanks">
+                <h2 class="underbox__title" id="underbox-title">感谢名单 <span>THANKS</span></h2>
+                <!-- 将下面的“待填写”替换为感谢人员名称 -->
+                <ul class="thanks-list">
+                    <li>秋阖</li>
+                    <li>南柯一梦</li>
+                    <li>灿错</li>
+                    <li>Deepseek Harness</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <!-- 返回顶部按钮 -->
+    <a href="#" class="back-top" title="返回顶部" aria-label="返回顶部"><img src="image/icons/arrow-up-s-line.svg" width="24" height="24" alt=""></a>
+
+    <script src="gallery.js"></script>
+</body>
+</html>
